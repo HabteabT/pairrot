@@ -2,7 +2,7 @@
 
 Logical learning of language with Tsetlin machines.
 
-**Habteab Teame** · IKT457, University of Agder
+**Habteab Teame**
 
 Pairrot asks a Tsetlin machine to decide whether two posts from the 20 Newsgroups collection belong to the same category. Each example is a pair of distinct posts. The label is 1 when the posts share a category and 0 when they do not. The model sees only which words are present. The category name is used to build the label, and it is not a feature.
 
@@ -60,7 +60,7 @@ The required cleaned comparison removes headers, footers, and quotes, and uses t
 | Boost off | 0.517 | 0.501 |
 | Boost on | 0.523 | 0.529 |
 
-The Lecture 4 tree is implemented in Python in `hierarchical/hierarchical_tsetlin.py`. The number on the dashboard is the second Tsetlin machine, because this computer has no NVIDIA GPU and `PyHierarchicalTsetlinMachineCUDA` was not run. The dataset catalog, confusion matrices, and archived runs are in [`docs/datasets.md`](docs/datasets.md).
+`hierarchical/hierarchical_tsetlin.py` holds a tree of clauses: leaves are grouped, and a clause can require a pattern in both posts. The number on the dashboard is the second Tsetlin machine. This computer has no NVIDIA GPU, so `PyHierarchicalTsetlinMachineCUDA` was not run. The dataset catalog, confusion matrices, and archived runs are in [`docs/datasets.md`](docs/datasets.md).
 
 ## Layout
 
@@ -68,7 +68,7 @@ The Lecture 4 tree is implemented in Python in `hierarchical/hierarchical_tsetli
 | --- | --- |
 | [`dataset/`](dataset/) | Download the by-date collection, cut the validation posts, and write the pairs. |
 | [`code/`](code/) | Train and save the vanilla Tsetlin machine. |
-| [`hierarchical/`](hierarchical/) | Train the second level, and keep the Lecture 4 tree. |
+| [`hierarchical/`](hierarchical/) | Train the second level, and keep the clause tree. |
 | [`backend/`](backend/) | Serve the dashboard and the saved scores. |
 | [`frontend/`](frontend/) | The dashboard page. |
 | [`docs/`](docs/) | Dataset catalog, experiment log, and report draft. |
@@ -93,4 +93,4 @@ python -m venv .venv
 
 - [`docs/datasets.md`](docs/datasets.md) records every prepared folder and which scores are saved.
 - [`docs/experiment_log.md`](docs/experiment_log.md) records what each run asked and what it returned.
-- [`docs/report.md`](docs/report.md) is the report draft for IKT457.
+- [`docs/report.md`](docs/report.md) is the written report.
