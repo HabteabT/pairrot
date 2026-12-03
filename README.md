@@ -50,8 +50,10 @@ The saved dashboard models use full posts, 300 topical words chosen on the train
 
 | Model | Epoch | Training | Validation |
 | --- | ---: | ---: | ---: |
-| Vanilla Tsetlin machine, 800 clauses, T = 50 | 32 | 0.776 | 0.720 |
+| Vanilla Tsetlin machine, 800 clauses, T = 50 | 63 | 0.792 | 0.740 |
 | Second Tsetlin machine, 200 clauses, T = 50 | 8 | 0.718 | 0.712 |
+
+The vanilla score is epoch 63. The exact validation is 0.740. The second machine was trained on the clauses from vanilla epoch 32, before this later training.
 
 The required cleaned comparison removes headers, footers, and quotes, and uses the 1,000 most frequent words. On those pairs the scores stay near chance.
 

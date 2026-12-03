@@ -65,7 +65,7 @@ The pair task is unchanged. s stays 1.0. Boost is on. Keeping the full posts and
 
 | Model | Training accuracy | Validation accuracy | Confusion matrix |
 | --- | ---: | ---: | --- |
-| Vanilla, epoch 32 of 32, 800 clauses | 0.776 | 0.720 | `[[820, 180], [381, 619]]` |
+| Vanilla, epoch 63 of 72, 800 clauses | 0.792 | 0.740 | `[[788, 212], [308, 692]]` |
 | Second Tsetlin machine, epoch 8 of 16, 200 clauses | 0.718 | 0.712 | `[[660, 340], [237, 763]]` |
 
 The second machine reads the vanilla clause outputs and one bit per word for that word being present in both posts. It is a Tsetlin update. It is not a weighted readout, and it is not the CUDA library. This computer has no NVIDIA GPU. Test pairs were not read.
@@ -149,7 +149,7 @@ Boost off does not add a present word to a clause. Both models stay next to chan
 
 The boost-off vanilla model is in `code/results/archive/20261117-224250_val0.517`. The boost-on cleaned vanilla model is in `code/results/archive/boost1_cleaned_val0.523`. The boost-off hierarchical model is in `hierarchical/results/archive/boost0_val0.501`. The boost-on cleaned hierarchical model is in `hierarchical/results/archive/boost1_cleaned_val0.529`.
 
-The dashboard shows the flexible run: vanilla 72.0% and the second Tsetlin level 71.2%. The earlier pair, vanilla 71.1% at epoch 23 and a second level at 72.6%, is archived. The 72.6% model read the epoch-23 clauses, so it is not the second level of the current vanilla model.
+The dashboard shows the flexible run: vanilla 74.0% at epoch 63. The second Tsetlin level on the page, 71.2%, was trained on the epoch-32 clauses. The earlier pair, vanilla 71.1% at epoch 23 and a second level at 72.6%, is archived. The exact saved vanilla validation is 0.740.
 
 ## Numbers that are not this computer's saved models
 
@@ -160,7 +160,9 @@ The experiment log records other runs. They are not the files the dashboard load
 | 0.505 | First cleaned folder, boost off, archived |
 | 0.517 and 0.501 | Required cleaned pairs, boost off |
 | 0.523 and 0.529 | Same cleaned pairs, boost on |
-| 0.692 | Epoch 8 of the 300-word vanilla run, before training continued. The saved state is epoch 32, 0.720. |
+| 0.692 | Epoch 8 of the 300-word vanilla run, before training continued. The saved state is epoch 63, 0.740. |
+| 0.720 | Vanilla epoch 32. Training continued, and epoch 63 replaced it. |
+| 0.732 | Vanilla epoch 54. Epochs 57 to 64 replaced it with epoch 63, validation 0.740. |
 | 0.711 and 0.726 | Epoch 23 of the vanilla run, and the second level trained on those clauses. Archived when training continued to epoch 32. |
 | 0.781 | An earlier weighted readout on the epoch-23 clauses. It is not a saved Tsetlin model. |
 | 0.759 | The same flexible settings on another machine. It is not a result of this computer. |
