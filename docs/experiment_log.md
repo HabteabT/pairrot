@@ -194,3 +194,17 @@ The guidance for that habit comes from Martin A. Schwartz, "The importance of st
 - Dataset: the same full-post, 300-word topical pairs. s = 1.0, boost on, T = 50, seed 457. Test pairs were not read.
 - What happened: vanilla epochs 25 to 32. Epoch 26 reached 0.712, epoch 28 reached 0.714, and epoch 32 reached 0.720 with training accuracy 0.776 and confusion matrix `[[820, 180], [381, 619]]`. The exact saved validation is 0.7195. A new 200-clause second level on those clauses reached 0.712 at epoch 8, training 0.718, confusion matrix `[[660, 340], [237, 763]]`. Epochs 9 to 16 stayed between 0.699 and 0.706, so epoch 8 stayed saved.
 - What we learned: more vanilla epochs moved validation from 0.711 to 0.720. The second level trained on the new clauses did not pass the vanilla score. The earlier 0.726 second level belongs to the epoch-23 clauses and is archived.
+
+### 2026-12-03 — Do more vanilla epochs after 0.720 raise validation?
+
+- Question: epoch 32 was the best vanilla epoch so far, validation 0.720. If training continues from those weights, still at s = 1.0 with boost on, does validation rise?
+- Dataset: the same full-post, 300-word topical pairs. 800 clauses, T = 50, seed 457. Test pairs were not read.
+- What happened: epochs 33 to 40. Epoch 35 reached 0.724 and epoch 40 reached 0.725. Epochs 41 to 48 stayed near that level, and epoch 48 reached 0.727. Epochs 49 to 56 then moved again: epoch 51 reached 0.731 and epoch 54 reached 0.732. Epochs 55 and 56 were 0.730 and 0.731, so epoch 54 stayed saved. Training accuracy 0.786. The exact validation is 0.7315. Confusion matrix `[[801, 199], [338, 662]]`.
+- What we learned: the vanilla machine was still learning after epoch 32. Validation moved from 0.720 to 0.732. The second level was not retrained on these new clauses.
+
+### 2026-12-03 — Do more epochs after 0.732 raise the vanilla score?
+
+- Question: epoch 54 reached validation 0.732, and epochs 55 and 56 did not beat it. If training continues from the epoch-54 weights, does validation rise?
+- Dataset: the same full-post, 300-word topical pairs. 800 clauses, T = 50, s = 1.0, boost on, seed 457. Test pairs were not read.
+- What happened: epochs 57 to 64. Epoch 62 reached 0.735 and epoch 63 reached 0.740, training accuracy 0.792, confusion matrix `[[788, 212], [308, 692]]`. Epoch 64 was 0.739, so epoch 63 stayed saved. Epochs 65 to 72 stayed between 0.730 and 0.740 and did not replace epoch 63.
+- What we learned: another eight epochs moved validation from 0.732 to 0.740. The following eight epochs did not go higher. The second level was not retrained on these clauses.
